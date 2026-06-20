@@ -90,7 +90,7 @@ export function usePhysics() {
     pole.bendAmount = bendFactor * 0.5
 
     const angleProgress = Math.min(phase * 0.4, 1)
-    pole.angle = -80 + angleProgress * 130
+    pole.angle = -80 + angleProgress * 70
 
     const effectiveLength = pole.length * (1 - pole.bendAmount * 0.3)
     const poleTopX = pole.x + Math.sin((pole.angle * Math.PI) / 180) * effectiveLength
@@ -103,7 +103,8 @@ export function usePhysics() {
 
   function launchPlayer() {
     const effectiveLength = pole.length * (1 - pole.bendAmount * 0.3)
-    const launchAngle = pole.angle + 90
+    const rawLaunchAngle = pole.angle + 90
+    const launchAngle = Math.max(15, Math.min(85, rawLaunchAngle))
 
     const baseSpeed = player.vx
     const elasticEnergy = pole.bendAmount * config.launchBoost * 500
@@ -112,6 +113,9 @@ export function usePhysics() {
     player.vx = Math.cos(angleRad) * baseSpeed * 0.6 + Math.cos(angleRad) * elasticEnergy * 0.002
     player.vy = -Math.sin(angleRad) * elasticEnergy * 0.003 - baseSpeed * 0.3
 
+    if (player.vx < 50) {
+      player.vx = 50
+    }
     if (player.vy > -200) {
       player.vy = -400
     }

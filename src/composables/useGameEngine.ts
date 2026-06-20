@@ -95,7 +95,6 @@ export function useGameEngine() {
 
   function nextLevel() {
     stats.currentHeight += GAME_CONFIG.barHeightIncrement
-    stats.successCount++
     if (stats.currentHeight > stats.bestHeight) {
       stats.bestHeight = stats.currentHeight
     }
